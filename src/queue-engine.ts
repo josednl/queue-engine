@@ -15,7 +15,7 @@ export class QueueEngine<TPayload = unknown, TResult = unknown> {
   private worker: Worker<TPayload, TResult>
   private persistence: Persistence | null = null
   private options: Required<QueueEngineOptions>
-  private events: QueueEngineEvents
+  private events: QueueEngineEvents<TPayload, TResult>
   private completedJobs: Job<TPayload>[] = []
   private failedJobs: Job<TPayload>[] = []
 
@@ -134,7 +134,7 @@ export class QueueEngine<TPayload = unknown, TResult = unknown> {
     return this.worker.isRunning
   }
 
-  on(events: QueueEngineEvents): void {
+  on(events: QueueEngineEvents<TPayload, TResult>): void {
     this.events = { ...this.events, ...events }
   }
 

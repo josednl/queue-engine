@@ -12,6 +12,7 @@ export declare class Worker<T = unknown, R = unknown> {
     private running;
     private currentJob;
     private activeJobs;
+    private drainEmitted;
     constructor(id: string, queue: PriorityQueue<T>, handler: JobHandler<T, R>, concurrency: number, onJobStarted: (job: Job<T>) => void, onJobCompleted: (job: Job<T>, result: R) => void, onJobFailed: (job: Job<T>, error: Error) => void, onDrain: () => void);
     start(): void;
     stop(): void;

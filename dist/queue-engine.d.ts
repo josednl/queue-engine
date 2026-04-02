@@ -18,7 +18,7 @@ export declare class QueueEngine<TPayload = unknown, TResult = unknown> {
     get failedJobsList(): Job<TPayload>[];
     get queueSize(): number;
     get isActive(): boolean;
-    on(events: QueueEngineEvents): void;
+    on(events: QueueEngineEvents<TPayload, TResult>): void;
     private persist;
     shutdown(): Promise<void>;
     clear(): void;

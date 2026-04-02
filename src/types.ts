@@ -24,10 +24,10 @@ export interface QueueEngineOptions {
   autoStart?: boolean
 }
 
-export interface QueueEngineEvents {
-  onJobAdded?: (job: Job) => void
-  onJobStarted?: (job: Job) => void
-  onJobCompleted?: (job: Job, result: unknown) => void
-  onJobFailed?: (job: Job, error: Error) => void
+export interface QueueEngineEvents<T = unknown, R = unknown> {
+  onJobAdded?: (job: Job<T>) => void
+  onJobStarted?: (job: Job<T>) => void
+  onJobCompleted?: (job: Job<T>, result: R) => void
+  onJobFailed?: (job: Job<T>, error: Error) => void
   onDrain?: () => void
 }

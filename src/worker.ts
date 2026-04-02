@@ -5,6 +5,7 @@ export class Worker<T = unknown, R = unknown> {
   private running = false
   private currentJob: Job<T> | null = null
   private activeJobs = 0
+  private drainEmitted = false
 
   constructor(
     private id: string,
@@ -44,13 +45,15 @@ export class Worker<T = unknown, R = unknown> {
 
       const job = this.queue.dequeue()
       if (!job) {
-        if (this.activeJobs === 0) {
+        if (this.activeJobs === 0 && !this.drainEmitted) {
+          this.drainEmitted = true
           this.onDrain()
         }
         await this.sleep(10)
         continue
       }
 
+      this.drainEmitted = false
       this.processJob(job)
     }
   }

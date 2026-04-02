@@ -13,6 +13,7 @@ class Worker {
     running = false;
     currentJob = null;
     activeJobs = 0;
+    drainEmitted = false;
     constructor(id, queue, handler, concurrency, onJobStarted, onJobCompleted, onJobFailed, onDrain) {
         this.id = id;
         this.queue = queue;
@@ -46,12 +47,14 @@ class Worker {
             }
             const job = this.queue.dequeue();
             if (!job) {
-                if (this.activeJobs === 0) {
+                if (this.activeJobs === 0 && !this.drainEmitted) {
+                    this.drainEmitted = true;
                     this.onDrain();
                 }
                 await this.sleep(10);
                 continue;
             }
+            this.drainEmitted = false;
             this.processJob(job);
         }
     }
