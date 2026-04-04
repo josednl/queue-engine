@@ -58,6 +58,7 @@ export class QueueEngine<TPayload = unknown, TResult = unknown> {
       const savedJobs = await this.persistence.load()
       for (const job of savedJobs) {
         if (job.status === 'pending' || job.status === 'processing') {
+          // Reset interrupted jobs to ensure clean retry on restart
           job.status = 'pending' as JobStatus
           job.attempts = 0
           this.queue.enqueue(job as Job<TPayload>)

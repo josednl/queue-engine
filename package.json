@@ -10,11 +10,16 @@
     "test": "node --experimental-vm-modules --loader ts-node/esm node_modules/.bin/jest",
     "test:js": "node --test dist/**/*.test.js"
   },
-  "keywords": ["queue", "worker", "priority", "persistence"],
+  "keywords": [
+    "queue",
+    "worker",
+    "priority",
+    "persistence"
+  ],
   "license": "MIT",
   "author": "José D. Agudelo",
   "devDependencies": {
-    "@types/node": "^20.11.0",
+    "@types/node": "^20.19.39",
     "typescript": "^5.3.3"
   }
 }

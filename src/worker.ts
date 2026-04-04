@@ -46,6 +46,7 @@ export class Worker<T = unknown, R = unknown> {
       const job = this.queue.dequeue()
       if (!job) {
         if (this.activeJobs === 0 && !this.drainEmitted) {
+          // Prevent repeated drain events until a new job is processed
           this.drainEmitted = true
           this.onDrain()
         }
